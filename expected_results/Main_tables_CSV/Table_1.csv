@@ -1,0 +1,5 @@
+Dataset,Real activities per instance,Instances,Proven optimum,Best-known UB only,Resource types,Priority-rule Configurations,Evaluations
+J30,30,480,480,0,4,39,37440
+J60,60,480,382,98,4,39,37440
+J90,90,480,375,105,4,39,37440
+Total,,1440,1237,203,4,39,112320

@@ -1,0 +1,11 @@
+Weighting,Formula,Role
+UNI,1,primary
+RD,sum(q),primary
+NET,1+TS_real,primary
+PWDS,a*sum(q),primary
+RWC,duration*sum(q),primary
+CNRD,sum(q/Q),primary
+TF,1/(1+TF),primary
+RN,(1+TS_real)*sum(q),primary
+PCN,a*sum(q/Q),primary
+Legacy,a_legacy*sum(q),sensitivity

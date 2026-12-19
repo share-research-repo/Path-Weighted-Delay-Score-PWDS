@@ -1,0 +1,11 @@
+Code,Mechanism,Unnormalized weight,Role
+UNI,Uniform,1,Primary
+RD,Resource demand,Σ q_jr,Primary
+NET,Network,1 + TS_j,Primary
+PWDS,Path-adjusted demand,a_j Σ q_jr,Primary
+RWC,Resource work content,d_j Σ q_jr,Primary
+CNRD,Capacity-normalized demand,Σ (q_jr/Q_r),Primary
+TF,Total float,1/(1 + TF_j),Primary
+RN,Resource-network,(1 + TS_j) Σ q_jr,Primary
+PCN,Path-adjusted capacity demand,a_j Σ (q_jr/Q_r),Primary
+Legacy,Original dummy-inclusive path weighting,a_j(legacy) Σ q_jr,Sensitivity

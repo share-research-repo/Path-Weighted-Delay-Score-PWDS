@@ -1,0 +1,40 @@
+﻿Rule,OriginalRule,Direction,Definition,Notes
+SPT,SPT,min,d_j,Static
+LPT,LPT,max,d_j,Static
+MIS,MIS,max,|S_j|,Static
+MTS,MTS,max,|F_j|,Static
+LNRJ,LNRJ,min,Number of activities unrelated by transitive precedence,Static
+GRPW,GRPW,max,d_j + sum(d_h for h in S_j),Immediate successors; Schirmer and Riesenberg (1997)
+LRPW-All,LRPW,min,d_j + sum(d_h for h in F_j),All-successor variant retained
+EST,EST,min,EST_j,Static
+EFT,EFT,min,EFT_j,Static
+LST,LST,min,LST_j,Static
+LFT,LFT,min,LFT_j,Corrected direction
+MSLK,MSLK,min,LST_j - EST_j,Static slack variant
+GRD,GRD,max,sum(q_jr),Total demand
+GRES-Max,GRES,max,max_r(q_jr),Study-specific single-resource maximum; not SRD
+GRWC,GCRWC,max,d_j * sum(q_jr),"Individual work content, not successor cumulative"
+SRWC,SCUMRD,min,d_j * sum(q_jr),Smallest individual resource work content
+WRUP,WRUP,max,0.7*|S_j| + 0.3*sum(q_jr/Q_r),Schirmer and Riesenberg (1997)
+TRD,TRD,min,sum(q_jr),Static
+TRS,TRS,min,sum(q_jr/Q_r),Static
+RSM-A,RSM,min,"max(0, max_{h in D, h != j}(b_j+d_j-LST_h))","Adapted pairwise RSM: b_j=ready_j (SSGS), t (PSGS); empty pair set gives 0"
+DRD,DRD,min,sum(q_jr / max_{h in D} q_hr),Recomputed over current decision set; 0/0 contributes 0
+MTSPT,MTSPT,max,sum(d_h for h in F_j),Static
+LIS,LIS,min,|S_j|,Static
+LTS,LTS,min,|F_j|,Static
+LPF,LPF,max,d_j + max(LPF_h for h in S_j),Equivalent to LST ordering; empty maximum 0
+MSL,MSL,max,|F_j| / longest downstream path node count including j and sink,Original MS/L convention
+LFS,LFS,min,"(LFT_j-EFT_j)/max(1,|S_j|)",Least float per immediate successor
+GPOP-A,GPOP,max,(GRPW-All_j+1e-6)*(TRS_j+1e-6)*(|S_j|+1e-6),Study-specific composite retained
+RAN,RAN,max,random.Random(42).random() in ascending activity ID order,Fixed random priorities per instance; same seed and assignment for both schemes
+GRPW-All,GPRPW,max,d_j + sum(d_h for h in F_j),All-successor variant; no proportional claim
+GRU-W,GRU,max,d_j * sum(q_jr/Q_r),Capacity-normalized work-content variant
+ROT-A,ROT,max,"max_{h in {j} union F_j} sum(q_hr)/max(1,d_h)",Downstream maximum; adapted from Morse et al. (1996)
+ACROS-P,ACROS,max,sum(q_jr/Q_r) + max(ACROS-P_h for h in P_j),Original predecessor-path variant; empty maximum 0
+ACTRES-P,ACTRES,max,d_j*sum(q_jr/Q_r) + max(ACTRES-P_h for h in P_j),Original predecessor-path variant; empty maximum 0
+ESTD,ESTD,min,ready_j = max(finish_h for h in P_j),"Actual precedence-ready time, not resource-feasible time"
+EFTD,EFTD,min,ready_j + d_j,Actual precedence-ready finish estimate
+MSLD-A,MSLD,min,LST_j - ready_j,Fixed CPM deadline; dynamic precedence-ready time; not full partial-network LS recomputation
+DRS,DRS,min,SSGS: sum(q_jr/Q_r); PSGS: sum(q_jr/RK_r(t)),SSGS static proxy; PSGS remaining capacity; 0/0 contributes 0
+DRC,DRC,max,SSGS: sum(Q_r-q_jr); PSGS: sum(RK_r(t)-q_jr),SSGS static proxy; PSGS dynamic score; same ordering as TRD
